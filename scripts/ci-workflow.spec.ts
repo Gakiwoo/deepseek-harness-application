@@ -208,6 +208,15 @@ describe('CI workflow', () => {
   })
 })
 
+describe('real DeepSeek API e2e workflow', () => {
+  it('is manual-only: every test bills the paid account behind the secret', () => {
+    const workflow = loadWorkflow('.github/workflows/e2e.yml')
+    // An implicit trigger would spend that account on every push, pull request,
+    // and night, so the trigger set is pinned to the deliberate one.
+    expect(workflow.on).toEqual({ workflow_dispatch: null })
+  })
+})
+
 describe('E2B e2e workflow', () => {
   it('is manual-only and fails loud before running the focused live suite', () => {
     const workflow = loadWorkflow('.github/workflows/e2b-e2e.yml')
